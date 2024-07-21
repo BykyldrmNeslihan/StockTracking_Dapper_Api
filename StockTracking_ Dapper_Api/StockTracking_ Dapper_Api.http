@@ -1,0 +1,6 @@
+@StockTracking__Dapper_Api_HostAddress = http://localhost:5269
+
+GET {{StockTracking__Dapper_Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
