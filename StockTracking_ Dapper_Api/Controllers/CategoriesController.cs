@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using StockTracking__Dapper_Api.Dtos.CategoryDtos;
 using StockTracking__Dapper_Api.Repositories;
+using StockTracking__Dapper_Api.Repositories.CategoryRepository;
 
 namespace StockTracking__Dapper_Api.Controllers
 {
@@ -16,7 +17,7 @@ namespace StockTracking__Dapper_Api.Controllers
             _categoryRepository = categoryRepository;
         }
         [HttpGet]
-        public async Task<IActionResult> CatesgoryList() 
+        public async Task<IActionResult> CategoryList()
         {
             var values = await _categoryRepository.GetAllCategoryAsync();
             return Ok(values);
@@ -29,7 +30,7 @@ namespace StockTracking__Dapper_Api.Controllers
         }
         [HttpDelete]
         public async Task<IActionResult> DeleteCategory(int id)
-        { 
+        {
             _categoryRepository.DeleteCategory(id);
             return Ok("Kategori Başarılı Bir Şekilde Silindi");
         }
@@ -38,6 +39,12 @@ namespace StockTracking__Dapper_Api.Controllers
         {
             _categoryRepository.UpdateCategory(updateCategoryDto);
             return Ok("Kategori Başarılı Bir Şekilde Güncellendi");
+        }
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetCategory(int id)
+        { 
+            var value = await _categoryRepository.GetCategory(id);
+            return Ok(value);
         }
     }
 }

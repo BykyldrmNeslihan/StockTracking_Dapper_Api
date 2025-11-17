@@ -2,7 +2,7 @@
 using StockTracking__Dapper_Api.Models.DapperContext;
 using Dapper;
 
-namespace StockTracking__Dapper_Api.Repositories
+namespace StockTracking__Dapper_Api.Repositories.CategoryRepository
 {
     public class CategoryRepository : ICategoryRepository
     {
@@ -47,11 +47,24 @@ namespace StockTracking__Dapper_Api.Repositories
             }
         }
 
+        public async Task<GetByIDCategoryDto> GetCategory(int id)
+        {
+            string query = "Select * From Category Where CategoryId=@CategoryId";
+            var parameters = new DynamicParameters();
+            parameters.Add("@CategoryId", id);
+            using (var connection = _context.CreateConnection())
+            {
+               var values = await connection.QueryFirstOrDefaultAsync<GetByIDCategoryDto>(query, parameters);
+                return values;
+            }
+        }
+
         public async void UpdateCategory(UpdateCategoryDto categoryDto)
         {
-            string query = "Update Category Set CategoryName=@categoryName,IsActive=@isActive where CategoryId=@categoryId";
+            string query = "Update Category Set CategoryName=@categoryName, Description=@description,IsActive=@isActive where CategoryId=@categoryId";
             var parameters = new DynamicParameters();
             parameters.Add("@categoryName", categoryDto.CategoryName);
+            parameters.Add("@description", categoryDto.Description);
             parameters.Add("@isActive", categoryDto.IsActive);
             parameters.Add("@categoryId", categoryDto.CategoryId);
             using (var connection = _context.CreateConnection())
